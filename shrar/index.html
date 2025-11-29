@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>قائمة أوامر الأدمن xShrar+ مؤثرات</title>
+<style>
+  :root{
+    --neon: #49f0ff;
+    --neon-2:#7bf0ff;
+    --bg-dark:#000814;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:var(--bg-dark);font-family:"Tajawal",Arial,Helvetica,sans-serif;color:#eafcff;overflow:hidden}
+
+/* ---------- visual layers ---------- */
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none}
+/* light beam */
+.beam{
+  position:absolute;left:50%;top:-20%;
+  width:1200px;height:1200px;transform:translateX(-50%) rotate(-14deg);
+  background:linear-gradient(180deg, rgba(80,220,255,0.12), rgba(20,40,80,0));
+  filter:blur(90px);opacity:0.95;mix-blend-mode:screen;
+  animation:beamMove 6s ease-in-out infinite;
+}
+@keyframes beamMove{0%{transform:translateX(-52%) rotate(-16deg)}50%{transform:translateX(-48%) rotate(-12deg)}100%{transform:translateX(-52%) rotate(-16deg)}}
+
+/* soft smoky glow from bottom */
+.smoke{
+  position:absolute;left:50%;bottom:-5%;
+  width:160%;height:60%;
+  background:radial-gradient(circle at 50% 80%, rgba(30,150,255,0.26), rgba(0,20,40,0.55) 40%, transparent 70%);
+  transform:translateX(-50%);filter:blur(44px);
+  animation:smokeDrift 14s ease-in-out infinite;
+}
+@keyframes smokeDrift{0%{transform:translateX(-52%)}50%{transform:translateX(-46%)}100%{transform:translateX(-52%)}}
+
+/* rain overlay (thin streaks) */
+.rain{
+  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0.45;
+  background-image:
+    linear-gradient(120deg, rgba(120,220,255,0.06) 0 1px, transparent 1px 100%),
+    linear-gradient(120deg, rgba(120,220,255,0.03) 0 2px, transparent 2px 100%);
+  background-size: 3px 100%, 6px 100%;
+  animation:rainFall 0.6s linear infinite;
+  mix-blend-mode:screen;
+}
+@keyframes rainFall{from{background-position:0 0,0 0}to{background-position:0 40px,0 80px}}
+
+/* sparkles / particles */
+.sparkles{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--neon);box-shadow:0 0 14px var(--neon-2);opacity:0;animation:sparkAnim 3s linear infinite}
+@keyframes sparkAnim{0%{opacity:0;transform:translateY(10px) scale(.6)}10%{opacity:1}60%{opacity:0.35;transform:translateY(-120px) scale(1)}100%{opacity:0;transform:translateY(-180px) scale(.6)}}
+
+/* subtle top lightning flashes */
+.flash{position:fixed;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:0}
+.flash.active{animation:flashAnim .22s linear 1}
+@keyframes flashAnim{0%{opacity:0}5%{opacity:0.95}30%{opacity:0.28}100%{opacity:0}}
+
+/* ---------- shrar melt text ---------- */
+.melt-text {
+    position:fixed;
+    top:6%;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:120px;
+    font-weight:900;
+    color: var(--neon);
+    text-shadow: 0 0 18px var(--neon), 0 0 36px var(--neon-2), 0 0 80px rgba(80,220,255,0.12);
+    animation: melt 6.6s ease-in-out infinite;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index:0;
+    letter-spacing:6px;
+}
+@keyframes melt{
+  0%{ transform:translateX(-50%) translateY(0) scaleY(1); filter: blur(0px); opacity:0.18 }
+  20%{ transform:translateX(-50%) translateY(40px) scaleY(1.12); filter: blur(2px); opacity:0.26 }
+  40%{ transform:translateX(-50%) translateY(120px) scaleY(1.5); filter: blur(6px); opacity:0.32 }
+  60%{ transform:translateX(-50%) translateY(40px) scaleY(1.12); filter: blur(2px); opacity:0.26 }
+  100%{ transform:translateX(-50%) translateY(0) scaleY(1); filter: blur(0px); opacity:0.18 }
+}
+
+/* ---------- page content (cards) ---------- */
+.app{position:relative;z-index:5;height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.container{
+  width:95%;max-width:1200px;height:88vh;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:16px;padding:18px;display:flex;flex-direction:column;box-shadow:0 10px 60px rgba(0,0,0,0.7);
+  border:1px solid rgba(80,200,255,0.05);
+  backdrop-filter: blur(6px);
+  overflow:hidden;
+}
+
+/* header */
+.header{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.title{flex:1;font-size:20px;color:var(--neon);font-weight:800;text-shadow:0 6px 18px rgba(73,240,255,0.06)}
+.controls{display:flex;gap:10px;align-items:center}
+
+/* search */
+.search{
+  width:420px;max-width:45%;min-width:220px;
+  background:rgba(0,10,20,0.6);border-radius:10px;padding:8px 12px;display:flex;align-items:center;border:1px solid rgba(80,200,255,0.08);
+  box-shadow: 0 8px 26px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+.search input{flex:1;background:transparent;border:none;color:#e8feff;font-size:16px;outline:none;padding:6px}
+
+/* cards grid */
+.grid{
+  flex:1;overflow:auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;
+  align-content:start;
+}
+
+/* each command card */
+.card{
+  background: linear-gradient(180deg, rgba(6,12,22,0.6), rgba(0,0,0,0.45));
+  border-radius:12px;padding:12px;border:1px solid rgba(80,200,255,0.06);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.55);
+  transition: transform .15s ease, box-shadow .15s;
+  display:flex;flex-direction:column;gap:6px;
+  backdrop-filter: blur(4px);
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 60px rgba(10,60,120,0.25)}
+.cmdname{color:var(--neon);font-weight:700;font-size:16px;text-align:right;text-shadow: 0 4px 14px rgba(73,240,255,0.06)}
+.cmddesc{color:#dff9ff;opacity:0.95;font-size:14px;text-align:right}
+
+/* buttons */
+.btn{background:transparent;border:1px solid rgba(120,230,255,0.08);color:var(--neon);padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:600}
+.btn:active{transform:translateY(1px)}
+.small{padding:6px 8px;font-size:14px}
+
+/* responsive tweaks */
+@media (max-width:900px){
+  .search{max-width:60%}
+  .title{font-size:18px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+}
+@media (max-width:520px){
+  .search{display:none}
+  .container{padding:12px}
+  .title{font-size:16px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- visual layers -->
+<div class="bg-layer">
+  <div class="beam"></div>
+  <div class="smoke"></div>
+  <div class="rain"></div>
+  <div class="sparkles"></div>
+  <div class="flash" id="flashLayer" style="background:linear-gradient(180deg, rgba(160,240,255,0.4), rgba(160,240,255,0.2));"></div>
+</div>
+
+<!-- shrar melt -->
+<div class="melt-text">shrar</div>
+
+<!-- app -->
+<div class="app">
+  <div class="container" role="main">
+    <div class="header">
+      <div class="title">قائمة أوامر الأدمن — (Shrar)</div>
+      <div class="controls">
+        <div class="search" title="ابحث بأسم الأمر أو الوصف">
+          <input id="searchInput" placeholder="اكتب للبحث عن أمر... مثال: goto أو ban">
+        </div>
+        <button class="btn" id="copyVisible">نسخ الظاهر</button>
+        <button class="btn small" id="resetSearch">إظهار الكل</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+/* ========= spark generation ========== */
+(function createSparks(){
+  const wrap = document.querySelector('.sparkles');
+  const count = 28;
+  for(let i=0;i<count;i++){
+    const s = document.createElement('div');
+    s.className='spark';
+    s.style.left = (5 + Math.random()*90) + '%';
+    s.style.bottom = (5 + Math.random()*50) + '%';
+    s.style.animationDelay = (Math.random()*3) + 's';
+    s.style.opacity = 0;
+    wrap.appendChild(s);
+  }
+})();
+
+/* ========== occasional flash (lightning) ========== */
+(function lightning(){
+  const flash = document.getElementById('flashLayer');
+  function strike(){
+    flash.classList.add('active');
+    setTimeout(()=>flash.classList.remove('active'), 220);
+    const delay = 900 + Math.random()*2200;
+    setTimeout(strike, delay);
+  }
+  setTimeout(strike, 600);
+})();
+
+/* ========== rain creation (visual streaks handled in CSS bg) ========== */
+/* small JS rain dots (optional) */
+(function addTinyRainDrops(){
+  // no-op: main rain effect is CSS-based for performance
+})();
+
+/* ========== commands data (exact list provided by user) ========== */
+const commands = [
+{cmd:"givesuperman", desc:"إعطاء سوبر مان"},
+{cmd:"adminduty", desc:"إضافة الإدارة إلى حسابك"},
+{cmd:"hideadmin", desc:"إخفاء ظهورك كأدمن"},
+{cmd:"Disappear", desc:"تجعلك غير مرئي"},
+{cmd:"Supervise", desc:"تشكيل مراقبة"},
+{cmd:"Fakeitems", desc:"إضافة أشياء وهمية"},
+{cmd:"/itemlist", desc:"عرض الأشياء"},
+{cmd:"gunmaker", desc:"صنع سلاح"},
+{cmd:"givetem", desc:"إعطاء لاعب شيء معين"},
+{cmd:"delitem", desc:"إزالة شيء معين"},
+{cmd:"movetem", desc:"نقل شيء معين"},
+{cmd:"watch", desc:"مراقبة شخص"},
+{cmd:"recon", desc:"مراقبة شخص بشكل خفي"},
+{cmd:"Check", desc:"معرفة معلومات عن شخص"},
+{cmd:"Changename", desc:"تغيير اسمك"},
+{cmd:"findip", desc:"إيجاد IP شخص"},
+{cmd:"logitos", desc:"جلب معلومات اتصال شخص"},
+{cmd:"findalts", desc:"إيجاد حسابات بديلة"},
+{cmd:"findcare", desc:"إيجاد السكن"},
+{cmd:"setaccount", desc:"عمل وتعديل حساب شخص"},
+{cmd:"freezaccount", desc:"تجميد الحساب"},
+{cmd:"Freezecd", desc:"تجميد الاتصالات"},
+{cmd:"freezeforced", desc:"تجميد إجباري"},
+{cmd:"getpos", desc:"معرفة مكان اللاعب"},
+{cmd:"Createemitter", desc:"لصنع مؤثر صوتي"},
+{cmd:"sr1", desc:"سحب"},
+{cmd:"Sw 1", desc:"اختيار الشخصية"},
+{cmd:"ho", desc:"رسالة فوق الشات دون ظهور اسمك"},
+{cmd:"togcoc", desc:"لفتح وإغلاق قسم الشات"},
+{cmd:"occ", desc:"فتح شات العالم"},
+{cmd:"Bigeears", desc:"تكبير سماع الشات"},
+{cmd:"bigearsf", desc:"سماع كل الشات المخفي"},
+{cmd:"Clearchat", desc:"مسح الشات"},
+{cmd:"Showhud", desc:"إظهار معلومات الشاشة"},
+{cmd:"Makegun", desc:"صنع سلاح"},
+{cmd:"Makeammo", desc:"صنع ذخيرة"},
+{cmd:"gunlist", desc:"معرفة معلومات عن الأسلحة"},
+{cmd:"gunchart", desc:"عرض معلومات السلاح"},
+{cmd:"setserverpassword", desc:"تغيير باسورد السيرفر"},
+{cmd:"Restartes", desc:"رسترة"},
+{cmd:"starres", desc:"رسترة"},
+{cmd:"stopres", desc:"وقوف مود معين"},
+{cmd:"Jail", desc:"سجن لاعب"},
+{cmd:"ojail", desc:"سجن لاعب بدون رسالة"},
+{cmd:"Unjail", desc:"إخراج لاعب من السجن"},
+{cmd:"bancaccount", desc:"حظر حساب"},
+{cmd:"showban", desc:"إظهار قائمة الباند"},
+{cmd:"oban", desc:"حظر"},
+{cmd:"pban", desc:"باند"},
+{cmd:"Unbind", desc:"فك باند"},
+{cmd:"banip", desc:"باند IP"},
+{cmd:"banserial", desc:"باند سيريال"},
+{cmd:"Findserial", desc:"إيجاد سيريال اللاعب"},
+{cmd:"ck", desc:"رؤية شخصية"},
+{cmd:"cks", desc:"رؤية شخصية"},
+{cmd:"unck", desc:"إلغاء رؤية شخصية"},
+{cmd:"warn", desc:"إعطاء تحذير"},
+{cmd:"Pick", desc:"رفع"},
+{cmd:"Slap", desc:"صفعة"},
+{cmd:"Bury", desc:"دفن"},
+{cmd:"sjail", desc:"سجن"},
+{cmd:"Kick", desc:"طرد"},
+{cmd:"Sick", desc:"إصابة"},
+{cmd:"sban", desc:"باند سريع"},
+{cmd:"sojail", desc:"سجن لاعب دون رؤية أحد"},
+{cmd:"setlanguage", desc:"إعطاء لغة لشخص"},
+{cmd:"setlang", desc:"إعطاء لغة لشخص"},
+{cmd:"dellanguage", desc:"حذف لغة معينة"},
+{cmd:"showinv", desc:"رؤية أغراض الشخص"},
+{cmd:"setmoney", desc:"إعطاء أموال"},
+{cmd:"givemoney", desc:"إعطاء مبلغ مالي"},
+{cmd:"Givegc", desc:"إعطاء GC"},
+{cmd:"Forcepayday", desc:"توزيع مرتب"},
+{cmd:"Forcepaydayall", desc:"إعطاء يوم جديد للجميع"},
+{cmd:"forcepayday", desc:"إعطاء يوم جديد لشخص"},
+{cmd:"setsink", desc:"حذف شخصية"},
+{cmd:"Setrace", desc:"تغيير العرق"},
+{cmd:"agivelicense", desc:"إعطاء رخصة قيادة"},
+{cmd:"atakelicense", desc:"إلغاء رخصة قيادة"},
+{cmd:"Setjob", desc:"تعيين وظيفة"},
+{cmd:"deljob", desc:"حذف وظيفة"},
+{cmd:"Revive", desc:"إحياء شخص"},
+{cmd:"sethp", desc:"إعطاء دم"},
+{cmd:"Setarmor", desc:"إعطاء درع"},
+{cmd:"Disarm", desc:"حذف الأسلحة"},
+{cmd:"delitemsfromint", desc:"حذف سلاح من منزل"},
+{cmd:"Auncuff", desc:"فك الكلبشات"},
+{cmd:"aunblindfold", desc:"فك غطاء العين"},
+{cmd:"setage", desc:"تغيير عمر اللاعب"},
+{cmd:"setdob", desc:"تغيير ميلاد اللاعب"},
+{cmd:"setgender", desc:"تغيير الجنس"},
+{cmd:"setheight", desc:"تغيير الوزن"},
+{cmd:"Animeselect", desc:"رؤية ماريا بالحركات"},
+{cmd:"Addephone", desc:"إضافة هاتف"},
+{cmd:"Delphone", desc:"حذف هاتف"},
+{cmd:"Aduty", desc:"تفعيل سيارة"},
+{cmd:"Aunimpound", desc:"إزالة السيارات من الحجز"},
+{cmd:"respawnall", desc:"رسين جميع السيارات"},
+{cmd:"respawndistrict", desc:"رسين سيارات المنطقة"},
+{cmd:"Respawnciv", desc:"رسين سيارات الوظائف"},
+{cmd:"Editveh", desc:"تعديل السيارات"},
+{cmd:"Fixvehs", desc:"إصلاح جميع السيارات"},
+{cmd:"Restartvehall", desc:"إعادة تشغيل السيارات"},
+{cmd:"delenearbyvehs", desc:"حذف السيارات حولك"},
+{cmd:"Delthisveh", desc:"حذف سيارة مؤقتاً"},
+{cmd:"delveh", desc:"حذف سيارة رقم"},
+{cmd:"removeveh", desc:"حذف"},
+{cmd:"apark", desc:"بارك"},
+{cmd:"settrackingloc", desc:"تحديد موقع"},
+{cmd:"setvehfaction", desc:"تعيين سيارة لفئة"},
+{cmd:"Setvehplate", desc:"تغيير نمرة السيارة"},
+{cmd:"delupgrade", desc:"حذف إضافات"},
+{cmd:"blowveh", desc:"تفجير السيارة"},
+{cmd:"Nearbyvehicles", desc:"إظهار السيارات حولك"},
+{cmd:"Getkey", desc:"نسخ مفتاح سيارة"},
+{cmd:"Addramp", desc:"صنع رامب"},
+{cmd:"Delramp", desc:"حذف رامب"},
+{cmd:"toggle", desc:"تفعيل/تعطيل رامب"},
+{cmd:"nearbyramps", desc:"الرامبات القريبة"},
+{cmd:"setvehtint8", desc:"إزالة زجاج"},
+{cmd:"makevehicle", desc:"صنع سيارة"},
+{cmd:"Makeveh a d e 0 1 1", desc:"صنع سيارة برقم"},
+{cmd:"getcolor", desc:"معرفة لون السيارة"},
+{cmd:"addupgrade", desc:"إضافة زينة"},
+{cmd:"setdamageproof", desc:"جعل السيارة خارقة"},
+{cmd:"setcolor", desc:"تغيير لون السيارة"},
+{cmd:"setcarchap", desc:"تغيير السقف"},
+{cmd:"changelook", desc:"تغيير الديكور"},
+{cmd:"getweight", desc:"وزن السيارة"},
+{cmd:"respawntrucks", desc:"رسين الشاحنات"},
+{cmd:"Vehlib", desc:"معلومات السيارات"},
+{cmd:"Makefaction", desc:"صنع فاكشن"},
+{cmd:"Delfaction", desc:"حذف فاكشن"},
+{cmd:"renamefaction", desc:"تغيير اسم فاكشن"},
+{cmd:"Dutyadmin", desc:"رتبة فاكشن"},
+{cmd:"respawnfaction", desc:"رسين سيارات فاكشن"},
+{cmd:"Setvehfaction", desc:"سيارة فاكشن"},
+{cmd:"Setintfaction", desc:"تعيين انتري فاكشن"},
+{cmd:"setfactionleader", desc:"دخول كليدر"},
+{cmd:"setfaction", desc:"إعطاء رنكات"},
+{cmd:"Setfactionrank", desc:"تغيير رتبة"},
+{cmd:"Rf", desc:"إيقاف أجهزة الإرسال"},
+{cmd:"Srd", desc:"رسينت المنطقة"},
+{cmd:"Restartfaction-system", desc:"رسرت الفاكشن"},
+{cmd:"makegeneric", desc:"صنع سور"},
+{cmd:"goto", desc:"انتقال"},
+{cmd:"gotoveh", desc:"الانتقال لسيارة"},
+{cmd:"gethere", desc:"سحب شخص"},
+{cmd:"getveh", desc:"سحب سيارة"},
+{cmd:"sendto", desc:"ارسال شخص لشخص"},
+{cmd:"snedveh", desc:"إرسال سيارة إلى شخص"},
+{cmd:"enterveh", desc:"جعل الشخص يركب سيارة"},
+{cmd:"fixveh", desc:"تصليح سيارة"},
+{cmd:"adde", desc:"صنع سهم"},
+{cmd:"dele", desc:"حذف سهم"},
+{cmd:"nearbye", desc:"معرفة ID السهم"},
+{cmd:"ann", desc:"كتابة إعلان بالشريط العلوي"},
+{cmd:"gotoplace", desc:"الانتقال لمكان"},
+{cmd:"Setjob", desc:"إعطاء وظيفة"},
+{cmd:"fuleveh", desc:"ملء السيارة بنزين"},
+{cmd:"Forceapp", desc:"إعطاء فورس أب أو كيك"},
+{cmd:"ar", desc:"قبول ريبورت"},
+{cmd:"cr", desc:"إقفال ريبورت"},
+{cmd:"showfactions", desc:"رؤية الفاكشنات"},
+{cmd:"freeze", desc:"تجميد لاعب"},
+{cmd:"unfreeze", desc:"فك التجميد"},
+{cmd:"moveshop", desc:"نقل شوب"},
+{cmd:"aheal", desc:"تعبئة دم"},
+{cmd:"flip", desc:"قلب سيارة"},
+{cmd:"unflip", desc:"إلغاء قلب سيارة"},
+{cmd:"checkveh", desc:"رؤية معلومات سيارة"},
+{cmd:"respawnveh", desc:"رسبنة سيارة معينة"},
+{cmd:"sell", desc:"إعطاء أملاك لشخص"},
+{cmd:"nearbyitems", desc:"رؤية الأشياء القريبة"},
+{cmd:"items", desc:"قائمة الغش"},
+{cmd:"supervise", desc:"تصبح نص مخفي"},
+{cmd:"sduty / gduty", desc:"تشغيل/إطفاء شارة الأدمن"},
+{cmd:"monitor", desc:"رؤية جميع الفورس أب"},
+{cmd:"gmlounge", desc:"الذهاب لغرفة الاجتماعات"},
+{cmd:"fixnearbye", desc:"إصلاح سهم مخفي"},
+{cmd:"findalts", desc:"معرفة أحدثيات مكانك"},
+{cmd:"check", desc:"رؤية معلومات شخص"},
+{cmd:"changename", desc:"تغيير اسم لاعب"},
+{cmd:"vehlib", desc:"رؤية السيارات"},
+{cmd:"togg", desc:"إقفال/فتح شات السبورت"},
+{cmd:"/g", desc:"التحدث بشات السبورت"},
+{cmd:"gates", desc:"فتح لوحة الأبواب"},
+{cmd:"Makeveh", desc:"صنع سيارة"},
+{cmd:"delveh", desc:"حذف سيارة"},
+{cmd:"togooc", desc:"فتح/قفل الشات العام"},
+{cmd:"occ", desc:"الكتابة في الشات العام"},
+{cmd:"pmute", desc:"إعطاء ميوت في OOC"},
+{cmd:"sw", desc:"تغيير الطقس"},
+{cmd:"stogooc", desc:"كتابة في OOC مع ظهور الاسم"},
+{cmd:"setlanguage", desc:"إعطاء لغة"},
+{cmd:"dellanguage", desc:"حذف لغة"},
+{cmd:"adminduty", desc:"شارة الأدمن"},
+{cmd:"bigears", desc:"رؤية الشات الخاص"},
+{cmd:"bigearsf", desc:"رؤية شات فاكشن"},
+{cmd:"ho", desc:"رسالة عالم بدون اسم"},
+{cmd:"setintfaction", desc:"جعل بيت لفاكشن"},
+{cmd:"delfaction", desc:"حذف فاكشن"},
+{cmd:"dutyadmin", desc:"تصليح فاكشن"},
+{cmd:"makefaction", desc:"صنع فاكشن"},
+{cmd:"renamefaction", desc:"تغيير اسم الفاكشن"},
+{cmd:"respawnfaction", desc:"رسبنة سيارات الفاكشن"},
+{cmd:"rf", desc:"صنع/حذف راديو فاكشن"},
+{cmd:"setfaction", desc:"دخول فاكشن كلاعب"},
+{cmd:"setfactionleader", desc:"دخول ليدر"},
+{cmd:"setfactionrank", desc:"رفع رتبة لاعب"}
+];
+
+/* ========== render grid cards ========== */
+const grid = document.getElementById('grid');
+function renderList(filter=''){
+  grid.innerHTML='';
+  const q = filter.trim().toLowerCase();
+  const visible = commands.filter(c=>{
+    if(!q) return true;
+    return (c.cmd||'').toLowerCase().includes(q) || (c.desc||'').toLowerCase().includes(q);
+  });
+  visible.forEach(c=>{
+    const card = document.createElement('div');
+    card.className='card';
+    card.innerHTML = `<div class="cmdname">${escapeHtml(c.cmd)}</div>
+                      <div class="cmddesc">${escapeHtml(c.desc)}</div>`;
+    grid.appendChild(card);
+  });
+  grid.scrollTop = 0;
+}
+function escapeHtml(t){return (''+t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+
+/* initial render */
+renderList();
+
+/* search input */
+const input = document.getElementById('searchInput');
+input.addEventListener('input', e=>renderList(e.target.value));
+
+/* copy visible button */
+document.getElementById('copyVisible').addEventListener('click', ()=>{
+  const cards = Array.from(document.querySelectorAll('.card'));
+  if(cards.length===0){ alert('لا توجد أوامر للنسخ'); return; }
+  const txt = cards.map(c=> c.querySelector('.cmdname').innerText + ' — ' + c.querySelector('.cmddesc').innerText).join('\n');
+  navigator.clipboard?.writeText(txt).then(()=> alert('تم نسخ الأوامر الظاهرة') , ()=> alert('فشل النسخ — افتح الإعدادات'));
+});
+
+/* reset search */
+document.getElementById('resetSearch').addEventListener('click', ()=>{
+  input.value=''; renderList('');
+});
+
+/* focus search on load */
+window.addEventListener('load', ()=>{ setTimeout(()=>input.focus(),250); });
+
+</script>
+</body>
+</html>
